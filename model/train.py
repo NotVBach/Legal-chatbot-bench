@@ -1,6 +1,6 @@
 import argparse, json
 
-from common import DATA, FROZEN, MODELS, lora_dir, rag_messages, read_jsonl, render, train_base, turn_end
+from core.common import DATA, FROZEN, MODELS, lora_dir, rag_messages, read_jsonl, render, train_base, turn_end
 
 MAX_LEN = 4096
 EPOCHS = 2

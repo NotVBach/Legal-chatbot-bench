@@ -1,6 +1,6 @@
 import argparse, json, math, os, random
 
-from common import DATA, MAX_NEW, MODELS, PASSAGE_CHARS, REFUSAL, rag_messages, read_jsonl, render, write_jsonl
+from core.common import DATA, MAX_NEW, MODELS, PASSAGE_CHARS, REFUSAL, rag_messages, read_jsonl, render, write_jsonl
 
 TOP = 5
 WIDE = 10

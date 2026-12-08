@@ -1,8 +1,8 @@
 import argparse, collections, glob, json, os, random, re, statistics
 
-from common import (BUILD, DATA, MODELS, RESULTS, TYPE_HINT, doc_number, norm, normalize_answer, read_csv, read_jsonl,
-                    w4a16_dir, write_csv)
-from judge import JUDGE_DIR, answer_text, prompt_set
+from core.common import (BUILD, DATA, MODELS, RESULTS, TYPE_HINT, doc_number, norm, normalize_answer, read_csv,
+                         read_jsonl, w4a16_dir, write_csv)
+from bench.judge import JUDGE_DIR, answer_text, prompt_set
 
 GEN = f"{RESULTS}/gen"
 EXT = f"{DATA}/extraction"

@@ -1,6 +1,6 @@
 import argparse, collections, os, shutil, subprocess
 
-from common import DATA, RESULTS, normalize_answer, read_jsonl, stem, write_csv, write_jsonl
+from core.common import DATA, RESULTS, normalize_answer, read_jsonl, stem, write_csv, write_jsonl
 
 EXT = f"{DATA}/extraction"
 IMAGE_FORMATS = {"image", "pdf_scan"}
@@ -64,7 +64,7 @@ def to_images(path, fmt, spec, out):
 def parse():
     items = read_jsonl(f"{EXT}/items.jsonl")
     if not items:
-        raise SystemExit(f"no {EXT}/items.jsonl: see RUN.md for the lawyer's item format")
+        raise SystemExit(f"no {EXT}/items.jsonl: see docs/RUN.md for the lawyer's item format")
     files = {}
     for it in items:
         files.setdefault(it["file"], it)  # the first item of a file carries its page/sheet range

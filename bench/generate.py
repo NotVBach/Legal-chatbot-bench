@@ -1,7 +1,7 @@
 import argparse, os
 
-from common import (BUILD, DATA, MAX_NEW, MODELS, RESULTS, extract_messages, max_model_len, question_block,
-                    rag_messages, read_jsonl, render, stem, vllm_text, w4a16_dir, write_jsonl)
+from core.common import (BUILD, DATA, MAX_NEW, MODELS, RESULTS, extract_messages, max_model_len, question_block,
+                         rag_messages, read_jsonl, render, stem, vllm_text, w4a16_dir, write_jsonl)
 
 GEN = f"{RESULTS}/gen"
 EXT = f"{DATA}/extraction"
@@ -92,7 +92,7 @@ def extract_prompt(tok, key, item):
 def extract(args):
     items = read_jsonl(f"{EXT}/items.jsonl")[:args.limit]
     if not items:
-        raise SystemExit(f"no {EXT}/items.jsonl: see RUN.md for the lawyer's item format")
+        raise SystemExit(f"no {EXT}/items.jsonl: see docs/RUN.md for the lawyer's item format")
     items.sort(key=lambda it: it["file"])  # questions of one file in a row: prefix cache reuses the document
     llm, tok = load(args.model, w4a16_dir(args.model), EXTRACT_LEN)
     built = [extract_prompt(tok, args.model, it) for it in items]
@@ -115,7 +115,7 @@ def extract(args):
 
 def smoke(args):
     # final model -> prints its answer to one text prompt and to the same passage shown as a page image
-    from prompts import page_image
+    from prep.prompts import page_image
     row = read_jsonl(f"{DATA}/prompts/test_c1.jsonl")[0]
     llm, tok = load(args.model, w4a16_dir(args.model, args.decoder), max_model_len())
     image = page_image("\n\n".join(f"{p['law']} – Điều {p['article']}\n{p['text']}" for p in row["passages"][:2]))

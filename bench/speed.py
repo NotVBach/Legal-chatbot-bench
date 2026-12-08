@@ -1,8 +1,8 @@
 import argparse, glob, json, os, statistics, subprocess, threading, time, urllib.request
 
-from common import (BUILD, DATA, MAX_NEW, MODELS, RESULTS, max_model_len, rag_messages, read_csv, read_jsonl, render,
-                    vllm_text, w4a16_dir, write_csv)
-from generate import spec_config
+from core.common import (BUILD, DATA, MAX_NEW, MODELS, RESULTS, max_model_len, rag_messages, read_csv, read_jsonl,
+                         render, vllm_text, w4a16_dir, write_csv)
+from bench.generate import spec_config
 
 REQUESTS = 40
 KS = range(2, 9)

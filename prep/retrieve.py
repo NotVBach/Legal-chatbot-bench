@@ -1,6 +1,6 @@
 import argparse, json, os, statistics
 
-from common import BUILD, DATA, RESULTS, hub_file, read_csv, read_jsonl, write_csv, write_jsonl
+from core.common import BUILD, DATA, RESULTS, hub_file, read_csv, read_jsonl, write_csv, write_jsonl
 
 EMBED = "BAAI/bge-m3"
 RERANK = "BAAI/bge-reranker-v2-m3"

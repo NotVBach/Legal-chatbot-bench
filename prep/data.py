@@ -1,6 +1,6 @@
 import argparse, ast, collections, json, os, random, re
 
-from common import DATA, doc_key, hub_file, norm, read_jsonl, write_jsonl
+from core.common import DATA, doc_key, hub_file, norm, read_jsonl, write_jsonl
 
 ALQAC = "nguyenlab/ALQAC"
 YEARS = ["ALQAC_2023", "ALQAC_2024", "ALQAC_2025"]

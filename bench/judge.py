@@ -1,6 +1,6 @@
 import argparse, glob, json, os, random, re
 
-from common import DATA, RESULTS, read_jsonl, write_csv, write_jsonl
+from core.common import DATA, RESULTS, read_jsonl, write_csv, write_jsonl
 
 JUDGE = "openai/gpt-oss-20b"
 JUDGE_DIR = f"{RESULTS}/judge"
@@ -120,7 +120,7 @@ def calibrate():
     from scipy.stats import spearmanr
     lawyer = [r for r in read_jsonl(LAWYER_SCORES) if r.get("score") is not None]
     if not lawyer:
-        raise SystemExit(f"no {LAWYER_SCORES}: run `judge.py sample` and have the lawyer score it")
+        raise SystemExit(f"no {LAWYER_SCORES}: run `python -m bench.judge sample` and have the lawyer score it")
     scores = {(f[:-6], r["id"]): r.get("correct") for f in os.listdir(JUDGE_DIR)
               for r in read_jsonl(f"{JUDGE_DIR}/{f}")}
     pairs = [(int(r["score"]), scores[(r["file"], r["id"])]) for r in lawyer

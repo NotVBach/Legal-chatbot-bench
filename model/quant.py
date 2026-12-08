@@ -1,9 +1,9 @@
 import argparse, json, random
 
-from common import (BUILD, DATA, MODELS, merged_dir, question_block, rag_messages, read_jsonl, render, snapshot,
-                    w4a16_dir)
-from merge import assemble, weight_map, write_index
-from prompts import page_image
+from core.common import (BUILD, DATA, MODELS, merged_dir, question_block, rag_messages, read_jsonl, render, snapshot,
+                         w4a16_dir)
+from model.merge import assemble, weight_map, write_index
+from prep.prompts import page_image
 
 CALIB = 256
 IMAGE_SHARE = 0.15

@@ -1,6 +1,6 @@
 import argparse, json, os, shutil
 
-from common import BUILD, DATA, MODELS, lora_dir, merged_dir, read_jsonl, render, snapshot, train_base
+from core.common import BUILD, DATA, MODELS, lora_dir, merged_dir, read_jsonl, render, snapshot, train_base
 
 DECODER = ("model.", "lm_head.")
 CHECK_PROMPTS = 32
