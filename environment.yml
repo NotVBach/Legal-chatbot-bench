@@ -1,0 +1,29 @@
+name: legal
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu129
+      - --extra-index-url https://wheels.vllm.ai/0.32.0/cu129
+      - torch==2.13.0+cu129
+      - torchvision==0.28.0+cu129
+      - torchaudio==2.11.0+cu129
+      - vllm==0.32.0+cu129
+      - transformers==5.19.0
+      - peft==0.22.0
+      - bitsandbytes==0.50.2
+      - accelerate==1.16.0
+      - datasets==5.1.0
+      - sentence-transformers==5.4.0
+      - flash-linear-attention==0.6.1
+      - speculators==0.9.0
+      - docling==2.156.0
+      - pypdfium2==5.15.2
+      - fast-langdetect==1.2.0
+      - openai
+      - scipy
+      - matplotlib
+      - pillow
+      - tqdm
